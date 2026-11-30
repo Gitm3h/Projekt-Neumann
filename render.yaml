@@ -1,0 +1,63 @@
+databases:
+  - name: projekt-neumann-db
+    databaseName: projektneumann
+    user: projektneumann
+    plan: free
+    region: frankfurt
+
+services:
+  - type: web
+    name: projekt-neumann-demo
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /up
+    autoDeploy: true
+    envVars:
+      - key: APP_NAME
+        value: "Lager- & Kassensystem Spedition Neumann"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_LOCALE
+        value: de
+      - key: APP_FALLBACK_LOCALE
+        value: de
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_HOST
+        fromDatabase:
+          name: projekt-neumann-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: projekt-neumann-db
+          property: port
+      - key: DB_DATABASE
+        fromDatabase:
+          name: projekt-neumann-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: projekt-neumann-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: projekt-neumann-db
+          property: password
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: warning
+      - key: MAIL_MAILER
+        value: log
