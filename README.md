@@ -33,16 +33,27 @@ php artisan serve        # lokal   -> http://localhost:8000
 ./vendor/bin/sail up     # Docker  -> http://localhost
 ```
 
-## Test-Zugänge
+## Live-Demo
+
+**https://projekt-neumann-demo.onrender.com**
+
+Kostenlose Demo auf Render. Der Dienst schläft nach 15 Minuten Inaktivität; der erste Aufruf braucht etwa eine Minute.
+
+Demo-Zugänge:
+
+| Rolle | E-Mail | Passwort |
+| --- | --- | --- |
 | Administrator | administrator1@neumann.de | P@ssw0rt098 |
 | Kassenkraft | kassenkraft1@neumann.de | P@ssw0rt098 |
 | Lagermitarbeiter | lagermitarbeiter1@neumann.de | P@ssw0rt098 |
 | Spediteur | spediteur1@neumann.de | P@ssw0rt098 |
 | Kunde | kunde@test.de | Kunde1Test! |
 
-## Live-Demo (Render)
+> Öffentliche Demo mit Testdaten. Jeder Besucher kann Daten ändern oder löschen. Keine echten Kunden- oder Geschäftsdaten eintragen.
 
-Ein-Klick-Deploy der Demo-Umgebung:
+## Eigene Demo deployen (Render)
+
+Ein-Klick-Deploy einer eigenen Instanz:
 
 **https://render.com/deploy?repo=https://github.com/Gitm3h/Projekt-Neumann**
 
@@ -51,7 +62,7 @@ Der Link liest `render.yaml` und legt einen Docker-Web-Service plus kostenlose P
 Hinweise zur kostenlosen Demo:
 - Der Dienst schläft nach 15 Minuten Inaktivität. Der erste Aufruf braucht etwa eine Minute.
 - Die kostenlose Render-PostgreSQL-Datenbank läuft 30 Tage nach Erstellung ab (14 Tage Kulanz). Danach neu deployen oder auf einen bezahlten Plan wechseln.
-- Demo-Daten und Test-Zugänge werden beim ersten Start automatisch angelegt (siehe Tabelle oben).
+- Demo-Daten und Demo-Zugänge werden beim ersten Start automatisch angelegt.
 
 ## Hinweise
 - Nur für das interne Netzwerk gedacht (kein offizielles Deployment).
